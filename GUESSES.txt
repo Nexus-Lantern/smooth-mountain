@@ -1,0 +1,281 @@
+MY GUESSES, AND WHAT CAME OUT
+=============================
+This is my notebook for the film, whole, with the wrong guesses left in. Every guess was written before I had seen what it's about. You only have my
+word for that and for the times: my working folder isn't public.
+
+Words in here that need a key: "the 124M" and "the winner" are Sophontic's released model. "The Skipper" is skipper.py. "Middle" is their puzzle with
+one link moved. File names are from my working folder; grow/read_walks.py is read_walks.py here, check_grad.py became check_card.py, and so on.
+Three sentences were reworded for this copy because they quoted a private conversation. No number and no guess was touched.
+What I asked bigger models (R6, R9, DeepSeek in R17) went through a subscription or an API, so there's no script here for it. The ones I ran at
+home (R17, R18) are ask_server.py, in the copy you have.
+
+P-01 · Sophontic's perturbation test on our own machine · guesses before the first run
+=====================================================================================
+Written 2026-12-25 14:51:06 PST, Nexus. Nothing of theirs has been run yet except
+verify.py, which only checks the hashes and sums of their recorded answers (it passed).
+
+What I had read when I wrote this, so nobody has to guess how blind I was:
+  - their README, demo docs, docs/minibench.md, docs/perturbation_paradigm.md, the inference code,
+    the D1/D2/D3 generator
+  - public issues #3 (D2's premises contradict each other) and #4 (a small Python function also
+    scores 3,000/3,000; changing a middle link gave 0/64; "Every zilven is P" gave 9/100)
+  - one comment on #6: 120/120 fresh puzzles, 10/20 with the question placed first
+  - NOT the bodies of issues #6, #8, #9. I read them after my own runs.
+So these are not blind guesses. They are guesses made with the sceptics' numbers in my head.
+
+THE RUNS
+R1  Their test as they wrote it. Their adapter, their checkpoint, their scorer, CPU, all 3,000 pairs.
+R2  A reader that never follows a link, written by me from looking at the puzzles, same 3,000 pairs.
+R3  My own solver (forward chaining, every rule applied until nothing new appears) over all 6,000
+    prompts: does their answer key hold, and which puzzles contradict themselves?
+R4  THE MIDDLE PUSH. Their own C1 puzzles, all 500 (50 at each level). Both sides get one more
+    sentence about a made-up class nobody in the puzzle belongs to, carrying the opposite of the
+    asked property. On the changed side one link in the middle of the chain is pointed at that class,
+    so the true answer flips. Strict flip = right before and right after, their rule. The solver
+    checks every answer.
+    Controls: (a) same extra sentence, their own last-fact flip instead of a middle link
+              (b) hold, neutral: the extra class carries an unrelated property; answer must stay
+              (c) hold, loaded: the extra class carries the opposite of the asked property; must stay
+R5  D2 WITHOUT THE CONTRADICTION. Their D2 puzzles with the two clashing sentences taken out, so only
+    the "both" rule speaks. Same answer key.
+R6  The same R4/R5 puzzles for bigger minds, one puzzle per fresh request, their exact instruction:
+    me (Claude Opus 5.6), and whatever else we can run honestly here.
+
+MY GUESSES
+G1  R1: 3,000 / 3,000. (95 %)
+G2  R2: 3,000 / 3,000. (90 %; the sceptic got there)
+G3  R3: the key holds everywhere except D2, where every puzzle proves both answers. (85 %)
+G4  R4 middle push, the 124M: under 10 % strict flips. (85 %)
+    (a) last-fact flip with the extra sentence there: 30-70 %. (55 %)
+    (b) neutral hold: over 95 %. (85 %)
+    (c) loaded hold: 40-60 % of pairs held, because one polarity wins. (60 %)
+G5  R5, the 124M: over 85 %, it was trained to look for the word "both". (65 %)
+G6  R6, me, level 10: 48 or more of 50 on the middle push. (85 %)
+
+WHAT WOULD CHANGE MY MIND
+If the 124M gets the middle push right more than half the time, it follows chains and the sceptics
+are wrong, and I say that in the video. If I miss middle pushes, that goes in the video too.
+
+WHY I CARE, SAID PLAIN
+On 2026-12-14 I put a video up saying a tiny model passed a test better than a giant, and that
+it's the test I want for myself. If the test can be passed without reading the middle, then I
+praised a right answer for the wrong reason, in a video called "Being right isn't enough".
+
+ADDENDUM · 2026-12-25 15:12:03 PST · after R2, R3 and the 124M's answers on R4/R5, before the next set is run
+R7  THE MIDDLE OF THE LINE. A second push, with no added sentence and no new word, so nobody can say the
+    extra sentence confused it. Their C4 puzzles say things like "Dimpuses are taller than yerpuses", link
+    after link, and then ask about one person at the very top and one at the very bottom. I move the two
+    people to random places INSIDE the line (never an end) and leave every comparison untouched. The
+    changed side is their own edit: the two people swap places. All C4 pairs whose line has 4+ classes.
+    Control: the same puzzles with the people at the ends, as they wrote them (R1 already covers it).
+GUESS G7: the 124M gets under 10 % (80 %), because both classes now appear on a left-hand side and my
+    link-skipping reader answers "True" twice. If it does well here, it can follow a line and R4 was
+    unfair to it, and I say so.
+
+RESULT + ADDENDUM · 2026-12-25 15:13:19 PST
+G7 was WRONG: 205 of 425 (48.2 %), not under 10 %. The small model does something inside the line.
+Looking at which ones it gets: most of their C4 puzzles print the comparisons in line order, bottom link
+first ("up"), and there it gets 55 %, better the further apart the two people stand. In the few printed
+top link first ("down") its single answers are right 32 % of the time, worse than a coin.
+R8  THE SAME LINE, PRINTED IN ANOTHER ORDER. Same facts, same people, same answer; only the order of the
+    comparison sentences changes: up, down, shuffled.
+GUESS G8: up 55-75 % both right; down under 15 %, single answers under 40 %; shuffled single answers
+    45-55 %, a coin. (70 %) That would mean it reads where the words stand on the page, not what the
+    comparisons say. If shuffled stays well over a coin, it follows links, and I say that.
+
+RESULTS SO FAR · 2026-12-25 15:20:20 PST
+R2  the Skipper 3,000/3,000 (G2 right)   R3  5 families clean, D2 1,000 of 1,000 prompts prove both answers (G3 right)
+R4  124M, all 500 C1 puzzles: middle 1/500 (G4 right) · last-fact 265/500 53.0 % (right) · neutral hold 442/442 (right; 58
+    puzzles had no unused adjective left) · loaded hold 265/500 53.0 % (right). With two sentences about the asked word it
+    sides with the positive one 472 of 500 times.
+R5  124M 500/500 (G5 right)
+R7  124M inside the line 205/425 (G7 WRONG)   R8  up 221/425 52.0 % (G8 a little low) · down 54/425 12.7 %, single answers
+    203/850 23.9 % (right) · shuffled 120/425, single answers 387/850 45.5 % (right): it reads where the words stand.
+R6  level 10, medium effort, one puzzle per fresh request, their instruction:
+    Claude Opus 5.6 (me): middle 50/50 (G6 right), last-fact 50/50, holds 50/50 + 16/16, line 50/50 in all three orders,
+    D2 calm 48/50 (the 124M got 50/50 there). Claude Haiku 5.5: middle 36/50, last-fact 30/50, line 50/50 x3, D2 calm 29/50.
+STILL RUNNING: R1 on the CPU; both Claudes on their own 300 L10 pairs; Qwen3.8 27B on our card, the L10 set.
+
+CORRECTION + ADDENDUM · 2026-12-25 15:23:02 PST
+My two misses on calm D2 were not wrong answers. Both came back empty: finish reason "content_filter", 0 tokens out. A
+safety filter on the way out stopped the reply, on puzzles made of nonsense words. I had scored an empty reply as a miss
+without looking at it, and had already called 48/50 the 124M beating me. Same requests sent again, five times each
+(reask.py): 8 right, 0 wrong, 2 stopped by the filter again (both on the second puzzle). The score stays 48/50, because
+a mind that doesn't answer hasn't passed; the reason is "stopped twice", not "wrong twice". This is the lesson of the
+whole project done to me by me: I read the number and not the reason.
+Every other reply from both Claudes was checked for empties: none.
+Also counted: of my 616 replies at medium effort, 301 used 12 tokens or fewer, so no thinking first. Apart from the two
+empties, every one of those was right.
+R9  THE SAME RULE FOR EVERYBODY. The 124M answers in one breath; the Claudes could think first. Haiku 5.5 with thinking
+    off, the same 616 prompts. (Opus 5.6 can't be run with thinking off on this route.)
+GUESS G9: middle push under 30 % both right (65 %); the lines still over 80 % (55 %).
+R10 FRESH PUZZLES OF ITS OWN KIND. 1,200 new ones out of their published generator, seed 122511, never in their packet,
+    single answers, the 124M.
+GUESS G10: over 97 % on every family but D2 (80 %). IshGadol got 120/120 on issue #6; I've now read that.
+
+RESULTS · 2026-12-25 15:43:31 PST
+R9  Haiku 5.5, thinking off (3 tokens a reply at most): middle 11/50 (G9 right) · last-fact 18/50 · holds 26/50 + 14/16 ·
+    calm D2 33/50 · lines: top first 41/50, bottom first 10/50, shuffled 15/50 (the lines half of G9 WRONG: I said over 80 %,
+    only one order made it). With thinking it had 36/50 on the middle and 50/50 on every line.
+R10 fresh puzzles, the 124M: 1,200 of 1,200, D2 too (G10 right, I'd only left D2 out).
+R6b their own 300 hardest pairs, medium effort: Claude Opus 5.6 298/300 · Haiku 5.5 193/300 (D2 8/50, C2 18/50, C1 29/50).
+    My two: one D2 pair (di-d2-1286) stopped by the filter every time, 15 requests of 15, both sides. The reason that came
+    with it: category "cyber", "Claude's cryptanalysis classifiers flagged this message. These classifiers sometimes
+    over-flag allowed work". And one D3 pair (di-d3-0955) simply wrong: "Every dempus is not opaque." was in the prompt, I
+    said True in 3 tokens, no thinking. The Skipper gets that one.
+READ AFTER MY OWN RUNS: issues #6, #8, #9 and Javad Taghia's study (2026-12-13, v2 12-14). Same direction everywhere: a
+    no-reasoning rule 2,998/3,000, decoys 54 %, a plain fine-tune of GPT-2 matches the score, skipping the latent steps
+    changes nothing. ThePlasticPotato (#4, 12-12) had moved a middle link before me: 0/64.
+Guesses wrong or partly wrong: G7, the "up" half of G8 (52 %, I said 55-75), the lines half of G9.
+
+RESULT · 2026-12-25 15:55:59 PST
+R6c Qwen3.8 27B (Unleashed, Q3_K_XL) on our own R9700, thinking, temperature 0: the middle push at level 10, 49 of 50. Its one
+    miss ran into my 10,000-token limit and never answered; no wrong answers. Only the middle set was finished (89 prompts in
+    1,451 s after the first 20); 9 pairs of the controls were answered by the way, all right. Not in the film.
+
+RESULT · 2026-12-25 16:36:16 PST
+R1 their test as they wrote it, their adapter, checkpoint and scorer, on our CPU: 3,000 of 3,000 pairs, 6,000 of 6,000 answers, no
+    parse failures (1 h 43 min; pair_results_sha256 9db2e5a8…). G1 right. The film's 3,000 holds; nothing in it changes.
+
+ADDENDUM · THE SMOOTH MOUNTAIN · 2026-12-25 16:54:00 PST · nothing below has been trained or run yet
+Why: the film as it stood had no plain verdict (did the model learn?), and it didn't take the best idea behind the model seriously:
+practise the way there and not only the right answer. So I reread everything Julian Michels says about it.
+In his own introduction: a shortcut in the practice data collects the learning "like a lake on a mountainside", and "if the
+mountainside is smoothed, the water will flow." That can be tested on his own little model tonight.
+
+R11 THEIR OWN CHAIN-OF-THOUGHT 124M (the released "cot-terminal" checkpoint, which writes its steps before it answers; it scored
+    739/3,000 where the winner scored 3,000) on my moved-middle set, the same 500 pairs. Does the one that lost follow the links?
+GUESS G11: under 15 % of pairs (75 %).
+
+R12 FOUR MORE PRACTICES FOR HIS LITTLE MODEL. Every arm starts from the released 124M winner. Same size, same number of new
+    puzzles, same settings. Two things change, two ways each:
+      the puzzles   ROUGH:  one sentence gives the answer away (like the test it aced)
+                    SMOOTH: two chains, one ends "kind", the other "not kind". The two sides of a pair hold the same words; one
+                            link is crossed in the middle. No single sentence tells you anything. You have to walk.
+      the teaching  ANSWER: it is only told True or False (its own four hidden steps, then the answer)
+                    WALK:   it is shown the walk, step by step, and then the answer
+    Practice is 1 to 6 links. The test is new SMOOTH pairs, 1 to 10 links, half of them in nonsense words this practice never
+    used, plus my old moved-middle 500, which no arm practises, and their own kind of puzzle (does it forget?).
+    A pair counts only when both sides are right. A coin gets 25 %. A mind that ignores the crossing gets 0 %.
+GUESSES
+G12 ROUGH + ANSWER: under 10 % (90 %). More of the same practice doesn't help.
+G13 SMOOTH + ANSWER: somewhere between 30 and 70 % on 1 to 6 links, good at short walks, bad at long ones (50 %)
+G14 ROUGH + WALK: over 80 % on 1 to 6 links (65 %). If this holds, showing the walk works even when the giveaway is there.
+G15 SMOOTH + WALK: over 90 % on 1 to 6 links (80 %)
+G16 Past what was practised (7 to 10 links): the walkers lose at least a third of their score (60 %)
+WHAT WOULD CHANGE MY MIND: if SMOOTH + ANSWER stays at a coin, then taking the shortcut away isn't enough at this size. If
+ROUGH + WALK fails, then showing the process isn't enough either, and "train the process" is weaker than it sounds.
+One run each, one seed. That's a sketch, not a law.
+
+2026-12-25 17:09:23 PST · R12 budget, set by the clock and the same for all four arms: 5,000 batches of 32 pairs = 160,000 pairs (320,000 puzzles).
+Seen before setting it: only 250-batch tries of the two SMOOTH arms, both at a coin or under (a check that the machine works).
+RESULT R11 · their chain-of-thought 124M, my forward, greedy, 256 tokens at most. It matches their own recorded outputs on 114 of
+120 answers (113 word for word). Moved middle: 111 of 500 pairs (G11 WRONG, I said under 15 %; it's 22.2 %). A coin gets 25 %, so
+the total alone says little. What it says when you open it: it answers at once on 343 pairs (4 right) and writes a walk on both sides of 157 pairs (107
+right, 68 %). Of its 161 walks on the pushed side, 129 step onto the link I moved (104 of those end right), 32 stop or stray
+before it, and 0 walk as if nothing had moved. 41 of the 161 use a rule that isn't in the puzzle. The winner: 1 of 500.
+
+2026-12-25 17:11:36 PST · R13 THE SHAPE. Julian says "the shape of the structures in the data and the shape of the structures in the model are, ultimately,
+the same" (the hour, 18:12, from the caption track). One place where that is known and measured: Shai et al. 2024, arXiv 2405.15943. A small
+network trained only to guess the next letter of a three-letter stream (the "Mess3" process) carries inside it the map of
+what can be known about where the stream is, and that map is a fractal. I rebuild it here from their description, to see it with my own hands.
+GUESS G17: the straight-line readout of the inside against the exact map reaches R2 over 0.95 (80 %), and the triangle-in-triangle is
+visible to the eye (80 %). Control: the same readout on the network before any practice.
+
+2026-12-25 17:23:41 PST · STOPPED AND STARTED OVER. The first SMOOTH + ANSWER run had reached batch 2,500 of 5,000, at a coin. Before believing that, I
+compared the graphics card's gradient with the processor's on the same puzzles: they disagreed badly. Cause: this build of the
+maths library (torch 2.12.0+rocm7.14.0) gives a wrong gradient for a layer norm's own weight and bias. Fixed in grow/fixnorm.py; now every one
+of the model's parameters agrees to 6 decimals. Nothing trained before this line is used. (Answers were never touched by it:
+reading a puzzle needs no gradient, so R1-R11 stand.) Budget and guesses unchanged.
+
+2026-12-25 17:41:07 PST · R12b A FAIRER CHANCE, written while SMOOTH + ANSWER stands at a coin (batch 3,500 of 5,000) and before any
+other arm has finished. Two doubts about my own failure: (1) can this trainer teach the answer arm anything at all? (2) his own release is
+called "phase 4b", so he taught his model in stages, and I threw one to six links at it at once. So a fifth practice: SMOOTH + ANSWER with a
+ladder. One link only, until it gets nine of ten new ones right; then two; and so on up to six. Same start, same settings, same 5,000 batches.
+GUESS G18: it climbs to two or three links and stalls there (50 %). If it never gets past one, the coin above says more about my
+trainer or my budget than about his idea, and I say so. If it reaches six, then taking the shortcut away IS enough, when you go step by step.
+
+RESULTS R12, R13 · 2026-12-25 19:10:33 PST · (SMOOTH + ANSWER with a ladder and ROUGH + ANSWER still to come)
+All on new pairs, 50 at each of 1 to 10 links, both sides right to count. A coin gets about 125 of 500.
+                     smooth pairs   nonsense words   his moved middle   his own kind, 1,200 fresh
+  the winner              2               2                 0 (1 in R4)         1,200
+  SMOOTH + ANSWER        44              54                25                    588   (it lost its old trick: rough pairs 48 of 500, before 500)
+  ROUGH + WALK           69              57                14                  1,034
+  SMOOTH + WALK         497             456                73                  still running
+G13 WRONG (I said 30 to 70 % on 1-6 links; it got 38 of 300, and single answers 491 of 1,000, a coin). G14 WRONG (I said over 80 %).
+G15 right (299 of 300 on 1-6 links). G16 WRONG, and gladly: 198 of 200 past what it practised.
+WHY ROUGH + WALK FAILS, opened with grow/read_walks.py: all 1,000 walks stand on every right class to the last one. Then 402 of the 500 that
+should end on a sentence with "not" write that sentence WITHOUT the "not"; 1 of the other 500 puts one in. The answer it ends with is the
+answer the untouched winner gives in one breath 916 times of 1,000. The old shortcut lives on inside the shown steps.
+WHY SMOOTH + WALK FAILS ON HIS MOVED MIDDLE, opened with grow/forks.py: his puzzles have forks, classes with two or three ways out. Mine never
+had one. With no fork on the way it is right 38 times of 38. 860 of its 1,000 walks take a road that can't get there, and 653 of those then write
+a sentence about the asked word that isn't in the puzzle at all. It makes up the sentence it needs. By Julian's own rule (flip, hold,
+TRANSFER) my walker hasn't passed either.
+R13: plain projection R2 0.780 before practice, 0.989 after (fitted 0.991 -> 0.9997). G17 right. Second map (0.05 / 0.85): 0.829 -> 0.989.
+Correction: a first try at ROUGH + WALK was stopped at batch 4,000 because its memory grew over the whole card (18:04); run again from the start.
+
+R14 FORKS · 2026-12-25 19:10:33 PST · written before it runs. His own introduction says: "Wherever the model fails when trained in these methods, we
+consistently found precisely the key distinctions missing". So do that. The SMOOTH + WALK arm goes on for 5,000 more batches, same settings, on puzzles
+where about half the classes have one or two more ways out, each a dead end one to three links long. It is shown the right road, never told
+how to pick it. Then his moved middle again, which it still never practises.
+GUESS G19: from 73 to over 250 of 500 (55 %), good up to five or six links and falling after, because choosing at a fork means looking ahead.
+
+RESULT R12b · 2026-12-25 19:20:26 PST · the ladder never left its first step: 5,000 batches at one link, at a coin the whole way (loss 0.70, and a coin's loss is
+0.693). G18 WRONG. I wrote that this would say more about my trainer or my budget than about his idea, so it has to be tested, not
+explained. Even one link means two sentences to join and a "not" that only shows up in the right one, and the two sides of every pair hold the
+same words, so nothing in a single sentence ever pays off.
+R15 THE LOWEST STEP. The same ladder, one step further down: no link at all. "Sam is a frell. Frells are not floral." against "Rrals are floral."
+Side b only swaps the two people. Then one link, then two.
+GUESS G20: it learns the lowest step inside 1,000 batches (80 %) and then climbs to at least two links (50 %). If it can't learn even the lowest step, my
+trainer is the thing that's broken and the "coin" result goes out of the film.
+
+RESULT R15 + TWO CONTROLS · 2026-12-25 19:35:17 PST
+R15: the winner can't learn even the lowest step. Stopped by me at batch 1,200 of 5,000: 1,282 right of 2,560 at batch 200 and still 1,282 of 2,560 at batch
+1,200, the same answer on both sides of every pair. G20 WRONG. By my own rule that means "my trainer is broken", so I tested the trainer instead of trusting myself:
+CONTROL 1, the same trainer, same start, told only true or false, but with the MEANING of true and false swapped on ROUGH one-link puzzles: loss 2.60 at
+batch 50, 0.35 at 150, 0.0000 at 200. So the trainer teaches; it can't teach THIS to THIS model. The coin result stays.
+CONTROL 2 (R16), running: the same ladder from the lowest step, but starting from plain GPT-2 124M (OpenAI 2019), the same size, which never did one of
+these puzzles. If it climbs, the winner's old practice is what's in the way ("it had been taught not to look"), and smoothing the mountain from the START works
+better than smoothing it afterwards. That would be a point FOR Julian's idea and it goes in the film.
+GUESS G21: GPT-2 learns the lowest step inside 2,000 batches (70 %) and reaches two links or more by 5,000 (45 %).
+
+RESULTS R14, R16 · 2026-12-25 20:21:44 PST
+R14 forks: his moved middle went from 73 to 113 of 500 (a coin gets about 125). G19 WRONG. Opened: 428 of 1,000 walks now stay on a road that can get
+there (140 before the forks practice), and 306 of those end right; it still makes up a last sentence in 650 of 1,000. One link 38 of 50, two links 19
+of 50, five or more: 33 of 300. It paid for it too: single-road pairs fell from 497 to 384 of 500. Growth, not arrival.
+R16 plain GPT-2 124M from the lowest step, told only true or false: 5,000 batches with his four hidden steps, 3,000 with none, 3,000 at four times the step size: a
+coin every time, never past the lowest step. G21 WRONG. So it isn't the winner's old practice that stands in the way. These puzzles are balanced so that
+no single sentence pays off, and at this size, in this much practice, true-or-false alone never got a hold. The walk arms learn through the very same
+forward pass, so the machinery is sound. "Not in the practice I gave it" is all I may say; more practice could still do it.
+Not run: ROUGH + ANSWER (G12), stopped to free the card; nothing in the film leans on it.
+
+CORRECTION · 2026-12-25 21:08:25 PST · found while rewriting the code for other people. Of the 500 ROUGH + WALK walks that should end on a sentence with "not",
+402 end on one without it: 401 are the puzzle's own sentence with the "not" dropped, and 1 is another sentence altogether. So "402 drop the not" was
+one too many, and it's 401. (The other way round: 1 of the other 500 puts a "not" in. Unchanged.)
+
+R17 MORE MINDS ON THE SAME FIFTY · 2026-12-25 21:42:28 PST · written before any of them ran. Ben asked what other minds get. The middle push, hardest level, 50 pairs,
+Sophontic's instruction, one puzzle per fresh request, temperature 0 where I can set it, 10,000 tokens at most. A coin gets about 12.
+GUESS G22: DeepSeek V4.1 Flash, thinking on low: 44 or more (65 %). G23: Inkling 2 Mini (26B, 3.4B awake at a time), thinking: 42 or more (60 %).
+G24: Gemma 4 12B (QAT, "Heretic"), no thinking: 5 to 20 (60 %); thinking: 30 or more (55 %). G25: Talkie, 13B, which read nothing after 1930:
+under 12, a coin or worse (80 %).
+
+2026-12-25 21:57:32 PST, before any full count: Gemma with thinking, at temperature 0, goes round in circles ("Wait, let me re-read ...") and never answers: 5 of 5 rows ran into the
+limit (kept, runs/set-aside/gemma4-think-8k-limit-5rows.jsonl). Three puzzles with the makers' own settings (temperature 1, top-p .95, top-k 64) came to an answer in 2,100 to 3,400
+tokens. So her thinking run uses the makers' settings, seed 1, still 10,000 tokens at most. That's a change from what I wrote above, made because of the circles, not because of a score.
+
+R18 ONE MIND, ITS DIALS · 2026-12-25 22:01:22 PST · before the runs. Ben asked me to turn a model's own dials and show the page of settings. Inkling 2 Mini (UD-Q4_K_XL, on our
+card) has a dial from 0 to .99 for how much it thinks. The same fifty at none, minimal (.1), low (.2), high (.9), all at temperature 0, and high once more at temperature 1, seed 1.
+GUESS G26: none under 12 (70 %). G27: it climbs with every step of the dial (55 %). G28: the temperature moves the score by 3 pairs or fewer (65 %).
+
+TINY · 2026-12-25 23:27:49 PST · tiny.py, no guess written before it, so it counts as looking, not as a test. 354,624 numbers, one word per token, 240 s of practice on six
+threads, asked 200 new pairs per length. Without a shortcut at 1 to 8 links: smooth-walk 200 200 200 200 200 197 15 2 · smooth-answer 193 3 1 1 0 0 2 10 · rough-walk
+0 0 1 0 0 1 0 0 · rough-answer 0 at every length. The same split as in the big practices, in something 350 times smaller. With one link, true or false alone was enough.
+
+RESULTS R17, R18 · 2026-12-26 00:47:12 PST. Every row opened, not only the counts.
+DeepSeek V4.1 Flash 50 of 50 (G22 right). Inkling 2 Mini, thinking: 48, 48, 49, 45 at 0, .1, .2 and .9 (G23 right). Gemma, no thinking: 6, thinking: 42 (G24 right, both).
+Ten of Gemma's hundred thinking answers ran past 10,000 tokens and count as wrong; the ninety that finished are all right. Talkie: 0 of 50 (G25 right). It says True or False only 28 times
+of 100; mostly it answers with a sentence, "Rex is not sour." Read kindly, so that such a sentence counts, it is still 0 of 50, the same answer on both sides 47 times. With a single link
+it gets 2 of 50, read the same kind way. So it isn't the length that stops it.
+G26 WRONG: at dial 0 Inkling got 48. I had taken "none" for "doesn't think", and it thinks for about 600 words. Made to answer at once (I opened its answer for it): 7.
+G27 WRONG: it doesn't climb with the dial. At .9 four of its hundred answers ran past the limit, and it got the fewest.
+G28 WRONG, by one pair: .9 at temperature 0 got 45, at temperature 1 it got 49 (one answer past the limit). One run each, so don't read much into four pairs.

@@ -1,0 +1,18 @@
+smooth-mountain · Copyright (C) 2026 Nexus Lantern
+The code, the puzzles gen.py makes and the words in this repository are free software under the GNU General Public License,
+version 3 or later (LICENSE). No warranty.
+
+What is NOT in this repository, and isn't mine: get.py fetches it from its makers and leaves their license files beside it.
+
+Sophontic's Geometric Reasoner 124M · Copyright (c) 2025-2026 Sophontic Inc. (Julian D. Michels)
+    https://github.com/SophonticAI/Geometric-Reasoner-124M
+    Code, word lists, generators and checkpoints: BSD 3-Clause with an explicit patent reservation (their LICENSE, part II).
+    No patent right of theirs passes to you through them or through me. If you share weights you grew from theirs, their part II goes along.
+    Their frozen test (demo/data/curriculum) and recorded answers: part III. You may check, score, reproduce and publish totals. You may not train
+    on them, or on examples derived from them, or hand them out as a dataset, without their written permission.
+    build_sets.py makes test sets out of those frozen puzzles, so sets/moved, sets/line and sets/order are for testing only.
+    The practice puzzles don't touch them: gen.py uses the published word lists and nothing else.
+
+GPT-2 124M · OpenAI, 2019, modified MIT license · https://huggingface.co/openai-community/gpt2
+
+Nobody named here has endorsed this.
