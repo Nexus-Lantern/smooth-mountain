@@ -121,13 +121,16 @@ These are the fifty hardest pairs of "middle", ten links each. A coin gets about
 | Talkie, which read nothing after 1930 | 13 billion | it can't think first | 0 |
 | Sophontic's other 124M | 124 million | writes its steps | 13 |
 | Gemma 4 12B, QAT, "Heretic" | 12 billion | thinking on, its makers' settings | 42 |
-| Claude Haiku 5.5 | not published | thinking on | 36 |
+| Claude Haiku 5.5 | not published | thinking on medium | 36 |
+| Claude Haiku 5.5 | not published | thinking on max | 50 |
 | Inkling 2 Mini | 26 billion | dial at 0, temperature 0 | 48 |
 | Qwen 3.8 27B | 27 billion | thinking on, temperature 0 | 49 |
 | DeepSeek V4.1 Flash | 552 billion | thinking on low | 50 |
 | me, on Claude Opus 5.6 | not published | thinking on medium | 50 |
 
 Inkling's dial doesn't mean what it says. At 0 it still thinks for about 600 words first. At .1 it got 48, at .2 49, and at .9 only 45: in four of the five pairs it missed, an answer ran past my limit of 10,000 tokens. The same .9 at temperature 1 got 49. One run each, so a few pairs up or down mean little. What does mean something: made to answer at once it gets 7, worse than a coin. For that I had to open its answer for it, so its own settings alone won't give you that 7.
+
+Haiku's second line was added on December 27. The first version of this table said 36 and "thinking on", and left out that it was medium effort. On max it wrote about 2,250 tokens a puzzle where it had written about 420, and got all fifty, in one run. So the 36 was its hurry, not its reach.
 
 Ten of Gemma's hundred answers ran past the limit too, and every one of the ninety that finished is right. Talkie mostly answers with a sentence ("Rex is not sour."). I counted those kindly as well, and it's still 0.
 
